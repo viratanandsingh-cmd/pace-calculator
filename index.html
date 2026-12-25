@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sprint & 5K Pace Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    input, button { width: 100%; padding: 8px; margin: 6px 0 12px; box-sizing: border-box; }
+    #result { font-weight: bold; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h2>Pace Calculator</h2>
+  <label>Distance (km):</label>
+  <input type="number" id="dist" step="0.01" value="5">
+  <label>Time (minutes):</label>
+  <input type="number" id="time" step="0.1" value="40">
+  <button onclick="calc()">Calculate Pace</button>
+  <div id="result"></div>
+
+  <script>
+    function calc() {
+      const d = parseFloat(document.getElementById('dist').value);
+      const t = parseFloat(document.getElementById('time').value);
+      if (d > 0 && t > 0) {
+    
+        const pace = t / d;
+        const mins = Math.floor(pace);
+        const secs = Math.round((pace - mins) * 60);
+        document.getElementById('result').textContent =
+          `Average Pace: ${mins}:${secs.toString().padStart(2, '0')} min/km`;
+      }
+    }
+  </script>
+</body>
+</html>
